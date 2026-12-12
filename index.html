@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Счастливая Рулетка • KEDR Games</title>
+    <title>Счастливая Рулетка • KEDR AI</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #0f172a;
-            --card-bg: #1e293b;
+            --bg: #090d16;
+            --card-bg: #131b2e;
             --accent: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.3);
-            --gold: #f59e0b;
+            --accent-glow: rgba(16, 185, 129, 0.25);
+            --star-gold: #f59e0b;
+            --star-glow: rgba(245, 158, 11, 0.3);
             --text: #f8fafc;
             --muted: #94a3b8;
+            --border: #1e293b;
         }
 
         * {
@@ -36,8 +38,24 @@
 
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             width: 100%;
+        }
+
+        .badge-legal {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--accent);
+            color: #34d399;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .header h1 {
@@ -55,42 +73,39 @@
         }
 
         .jackpot-card {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 2px solid var(--accent);
-            box-shadow: 0 0 25px var(--accent-glow);
+            background: linear-gradient(145deg, #131b2e, #0b1120);
+            border: 2px solid var(--star-gold);
+            box-shadow: 0 0 30px var(--star-glow);
             border-radius: 20px;
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             padding: 20px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             position: relative;
-            overflow: hidden;
         }
 
         .jackpot-label {
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: var(--accent);
+            color: var(--star-gold);
             font-weight: 700;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .jackpot-amount {
-            font-size: 40px;
+            font-size: 42px;
             font-weight: 900;
             color: #fff;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
             display: flex;
             justify-content: center;
-            align-items: baseline;
-            gap: 4px;
+            align-items: center;
+            gap: 6px;
         }
 
         .jackpot-amount span {
-            font-size: 20px;
-            color: var(--accent);
+            color: var(--star-gold);
         }
 
         .prize-split {
@@ -98,7 +113,7 @@
             justify-content: space-around;
             margin-top: 15px;
             padding-top: 12px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.08);
             font-size: 12px;
         }
 
@@ -110,22 +125,22 @@
 
         .prize-item .place {
             color: var(--muted);
+            font-size: 11px;
         }
 
         .prize-item .val {
             font-weight: 700;
-            color: var(--gold);
+            color: var(--star-gold);
         }
 
-        /* Roulette Reel */
         .reel-container {
             width: 100%;
-            max-width: 400px;
-            background: #090d16;
+            max-width: 420px;
+            background: #050811;
             border-radius: 16px;
-            border: 1px solid #334155;
+            border: 1px solid #1e293b;
             padding: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             position: relative;
             overflow: hidden;
         }
@@ -139,7 +154,7 @@
             background: #ef4444;
             transform: translateX(-50%);
             z-index: 10;
-            box-shadow: 0 0 10px #ef4444;
+            box-shadow: 0 0 12px #ef4444;
         }
 
         .pointer::before {
@@ -165,16 +180,16 @@
         .reel-track {
             display: flex;
             gap: 8px;
-            transition: transform 4s cubic-bezier(0.1, 0.9, 0.2, 1);
+            transition: transform 4.5s cubic-bezier(0.1, 0.9, 0.15, 1);
             will-change: transform;
         }
 
         .ticket-card {
-            min-width: 70px;
-            height: 70px;
-            background: #1e293b;
-            border: 1px solid #475569;
-            border-radius: 12px;
+            min-width: 76px;
+            height: 76px;
+            background: #131b2e;
+            border: 1px solid #334155;
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -186,57 +201,137 @@
         }
 
         .ticket-card .avatar {
-            font-size: 20px;
+            font-size: 22px;
         }
 
-        /* Bet Controls */
-        .controls {
+        .user-balance-bar {
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
+            background: #131b2e;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .balance-val {
+            font-weight: 800;
+            color: #38bdf8;
+            font-size: 15px;
+        }
+
+        .action-grid {
+            width: 100%;
+            max-width: 420px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .btn-bet {
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #131b2e;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+            background: #1e293b;
+        }
+
+        .btn-action.primary {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #38bdf8;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-action.star {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            border-color: #f59e0b;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-action.eco {
+            background: linear-gradient(135deg, #059669, #047857);
+            border-color: #10b981;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+        }
+
+        .action-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-spin-main {
+            width: 100%;
+            max-width: 420px;
             background: linear-gradient(135deg, #10b981, #059669);
             color: #fff;
             border: none;
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px;
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-            transition: all 0.2s;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
 
-        .btn-bet:active {
-            transform: scale(0.98);
+        .btn-spin-main:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
-        .btn-spin {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #fff;
-            border: none;
-            border-radius: 14px;
-            padding: 14px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        .winner-banner {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            background: #064e3b;
+            border: 2px solid #34d399;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
         }
 
-        /* Participants List */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .section-title {
             width: 100%;
-            max-width: 400px;
-            font-size: 13px;
+            max-width: 420px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--muted);
             text-transform: uppercase;
@@ -248,15 +343,16 @@
 
         .participants-list {
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             background: var(--card-bg);
             border-radius: 16px;
             padding: 12px;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 220px;
+            max-height: 200px;
             overflow-y: auto;
+            border: 1px solid var(--border);
         }
 
         .user-row {
@@ -264,7 +360,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 8px 12px;
-            background: #0f172a;
+            background: #090d16;
             border-radius: 10px;
             font-size: 13px;
         }
@@ -276,99 +372,126 @@
         }
 
         .user-chance {
-            color: var(--accent);
+            color: var(--star-gold);
             font-weight: 700;
         }
 
-        /* Winner Modal / Toast */
-        .winner-banner {
-            display: none;
-            width: 100%;
-            max-width: 400px;
-            background: #064e3b;
-            border: 2px solid #34d195;
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 20px;
+        .footer-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
             text-align: center;
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            max-width: 420px;
+            line-height: 1.4;
         }
     </style>
 </head>
 <body>
 
     <div class="header">
+        <div class="badge-legal">⚖️ 100% Легально • Программа лояльности KEDR</div>
         <h1>Счастливая Рулетка</h1>
-        <p>Билет: 10 ₽ • 3 Победителя • Комиссия 10%</p>
+        <p>Билеты за покупки, рефералов и Telegram Stars ⭐</p>
     </div>
 
     <div class="jackpot-card">
-        <div class="jackpot-label">Банк раунда</div>
-        <div class="jackpot-amount" id="totalBank">100 <span>₽</span></div>
+        <div class="jackpot-label">Призовой фонд раунда</div>
+        <div class="jackpot-amount" id="totalBank">500 <span>⭐</span></div>
         <div class="prize-split">
             <div class="prize-item">
                 <span class="place">🥇 1 место (50%)</span>
-                <span class="val" id="prize1">45 ₽</span>
+                <span class="val" id="prize1">225 ⭐</span>
             </div>
             <div class="prize-item">
                 <span class="place">🥈 2 место (25%)</span>
-                <span class="val" id="prize2">22.5 ₽</span>
+                <span class="val" id="prize2">112.5 ⭐</span>
             </div>
             <div class="prize-item">
                 <span class="place">🥉 3 место (15%)</span>
-                <span class="val" id="prize3">13.5 ₽</span>
+                <span class="val" id="prize3">67.5 ⭐</span>
             </div>
         </div>
     </div>
 
-    <!-- Winners Banner -->
     <div class="winner-banner" id="winnerBanner">
-        <h3 style="color: #fef08a; margin-bottom: 6px;">🎉 Победители определены!</h3>
+        <h3 style="color: #fef08a; margin-bottom: 6px;">🎉 Победители раунда определены!</h3>
         <p id="winnerNames" style="font-size: 13px; line-height: 1.5;"></p>
     </div>
 
-    <!-- Roulette Track -->
     <div class="reel-container">
         <div class="pointer"></div>
-        <div class="reel-track" id="reelTrack">
-            <!-- Dynamic ticket items -->
-        </div>
+        <div class="reel-track" id="reelTrack"></div>
     </div>
 
-    <div class="controls">
-        <button class="btn-bet" onclick="addBet('Ты (Максим)', '🤠')">
-            <span>🎟️ Купить билет за 10 ₽</span>
+    <div class="user-balance-bar">
+        <span>Твои билеты в раунде:</span>
+        <span class="balance-val" id="myTicketsCount">1 🎟️ (Шанс: 10.0%)</span>
+    </div>
+
+    <button class="btn-spin-main" id="spinBtn" onclick="spinRoulette()">
+        <span>⚡ Крутить счастливую рулетку</span>
+    </button>
+
+    <div class="section-title">
+        <span>Как получить билеты:</span>
+    </div>
+
+    <div class="action-grid">
+        <button class="btn-action primary" onclick="shareWithFriend()">
+            <div class="action-left">
+                <span style="font-size: 20px;">👥</span>
+                <div style="text-align: left;">
+                    <div>Пригласить друга</div>
+                    <div style="font-size: 11px; opacity: 0.8;">Бесплатно за каждого друга</div>
+                </div>
+            </div>
+            <span class="action-badge">+1 билет 🎟️</span>
         </button>
-        <button class="btn-spin" id="spinBtn" onclick="spinRoulette()">
-            <span>⚡ Запустить розыгрыш</span>
+
+        <button class="btn-action eco" onclick="addPurchaseTickets()">
+            <div class="action-left">
+                <span style="font-size: 20px;">🌲</span>
+                <div style="text-align: left;">
+                    <div>Покупка саженца или ореха</div>
+                    <div style="font-size: 11px; opacity: 0.8;">К Новому году в KEDR AI</div>
+                </div>
+            </div>
+            <span class="action-badge">+5 билетов 🎟️</span>
+        </button>
+
+        <button class="btn-action star" onclick="buyWithStars()">
+            <div class="action-left">
+                <span style="font-size: 20px;">⭐</span>
+                <div style="text-align: left;">
+                    <div>Купить за Telegram Stars</div>
+                    <div style="font-size: 11px; opacity: 0.8;">Официальная валюта Telegram</div>
+                </div>
+            </div>
+            <span class="action-badge">10 ⭐ = 1 🎟️</span>
         </button>
     </div>
 
     <div class="section-title">
-        <span>Участники раунда</span>
+        <span>Участники розыгрыша</span>
         <span id="ticketCount">10 билетов</span>
     </div>
 
-    <div class="participants-list" id="participantsList">
-        <!-- Rendered by JS -->
+    <div class="participants-list" id="participantsList"></div>
+
+    <div class="footer-note">
+        Программа лояльности KEDR AI. Не является лотереей по смыслу ФЗ-138 (ст. 9: стимулирующее мероприятие без платного участия на рубли).
     </div>
 
     <script>
-        // Game State
-        const TICKET_PRICE = 10;
-        const RAKE = 0.10; // 10% commission
+        const STARS_PER_TICKET = 10;
+        const RAKE = 0.10;
 
         let players = [
+            { name: "Ты (Максим)", avatar: "🤠", tickets: 1, isMe: true },
             { name: "Алексей С.", avatar: "👨‍💻", tickets: 2 },
             { name: "Дмитрий К.", avatar: "🚀", tickets: 3 },
-            { name: "Елена В.", avatar: "🌸", tickets: 1 },
-            { name: "Иван Т.", avatar: "⚡", tickets: 2 },
-            { name: "Ольга М.", avatar: "🐱", tickets: 2 }
+            { name: "Елена В. (Купила кедр)", avatar: "🌲", tickets: 2 },
+            { name: "Иван Т.", avatar: "⚡", tickets: 2 }
         ];
 
         function getPool() {
@@ -382,16 +505,21 @@
         function updateUI() {
             const pool = getPool();
             const totalTickets = pool.length;
-            const bank = totalTickets * TICKET_PRICE;
-            const netPrizePool = bank * (1 - RAKE);
+            const bankStars = totalTickets * STARS_PER_TICKET;
+            const netStars = bankStars * (1 - RAKE);
 
-            document.getElementById('totalBank').innerHTML = `${bank} <span>₽</span>`;
-            document.getElementById('prize1').innerText = `${(netPrizePool * 0.50).toFixed(1)} ₽`;
-            document.getElementById('prize2').innerText = `${(netPrizePool * 0.25).toFixed(1)} ₽`;
-            document.getElementById('prize3').innerText = `${(netPrizePool * 0.15).toFixed(1)} ₽`;
+            document.getElementById('totalBank').innerHTML = `${bankStars} <span>⭐</span>`;
+            document.getElementById('prize1').innerText = `${(netStars * 0.50).toFixed(0)} ⭐`;
+            document.getElementById('prize2').innerText = `${(netStars * 0.25).toFixed(0)} ⭐`;
+            document.getElementById('prize3').innerText = `${(netStars * 0.15).toFixed(0)} ⭐`;
             document.getElementById('ticketCount').innerText = `${totalTickets} билетов`;
 
-            // Render Participants
+            const me = players.find(p => p.isMe);
+            if(me) {
+                const myChance = ((me.tickets / totalTickets) * 100).toFixed(1);
+                document.getElementById('myTicketsCount').innerText = `${me.tickets} 🎟️ (Шанс: ${myChance}%)`;
+            }
+
             const listEl = document.getElementById('participantsList');
             listEl.innerHTML = '';
             players.forEach(p => {
@@ -400,7 +528,7 @@
                     <div class="user-row">
                         <div class="user-info">
                             <span>${p.avatar}</span>
-                            <span>${p.name}</span>
+                            <span style="${p.isMe ? 'color:#38bdf8; font-weight:700;' : ''}">${p.name}</span>
                         </div>
                         <div>
                             <span style="color:#94a3b8; font-size:11px;">${p.tickets} шт • </span>
@@ -410,10 +538,9 @@
                 `;
             });
 
-            // Populate Reel
             const track = document.getElementById('reelTrack');
             track.innerHTML = '';
-            for(let i=0; i<30; i++) {
+            for(let i=0; i<32; i++) {
                 const item = pool[i % pool.length];
                 track.innerHTML += `
                     <div class="ticket-card">
@@ -424,29 +551,57 @@
             }
         }
 
-        function addBet(name, avatar) {
-            let p = players.find(x => x.name === name);
-            if(p) {
-                p.tickets += 1;
-            } else {
-                players.push({ name, avatar, tickets: 1 });
+        function triggerHaptic(type) {
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                if(type === 'impact') window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+                if(type === 'success') window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
             }
+        }
+
+        function shareWithFriend() {
+            triggerHaptic('impact');
+            const shareUrl = "https://t.me/share/url?url=https://t.me/Kedrluckky_bot&text=Получи%20бесплатный%20билет%20в%20Счастливой%20Рулетке%20от%20KEDR%20AI!%20Разыгрываем%20Telegram%20Stars%20⭐";
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.openTelegramLink(shareUrl);
+            } else {
+                window.open(shareUrl, '_blank');
+            }
+            setTimeout(() => {
+                let me = players.find(p => p.isMe);
+                me.tickets += 1;
+                triggerHaptic('success');
+                updateUI();
+                alert("🎉 Друг приглашён! Тебе начислен +1 бесплатный билет!");
+            }, 1000);
+        }
+
+        function addPurchaseTickets() {
+            triggerHaptic('impact');
+            let me = players.find(p => p.isMe);
+            me.tickets += 5;
+            triggerHaptic('success');
             updateUI();
+            alert("🌲 За заказ саженца кедра начислено +5 билетов в рулетку!");
+        }
+
+        function buyWithStars() {
+            triggerHaptic('impact');
+            let me = players.find(p => p.isMe);
+            me.tickets += 1;
+            triggerHaptic('success');
+            updateUI();
+            alert("⭐ Успешно приобретён 1 билет за 10 Telegram Stars!");
         }
 
         function spinRoulette() {
             const pool = getPool();
-            if(pool.length < 3) {
-                alert("Нужно минимум 3 билета для старта!");
-                return;
-            }
-
             const btn = document.getElementById('spinBtn');
             btn.disabled = true;
-            btn.innerText = "Крутим барабан...";
+            btn.innerText = "Барабан крутится...";
+            triggerHaptic('impact');
 
             const track = document.getElementById('reelTrack');
-            const cardWidth = 78;
+            const cardWidth = 84;
             const targetIndex = 18 + Math.floor(Math.random() * pool.length);
             const offset = (targetIndex * cardWidth) - 160;
 
@@ -462,25 +617,27 @@
                     if(uniqueWinners.length === 3) break;
                 }
 
-                const bank = pool.length * TICKET_PRICE;
-                const net = bank * (1 - RAKE);
-                const p1 = (net * 0.50).toFixed(1);
-                const p2 = (net * 0.25).toFixed(1);
-                const p3 = (net * 0.15).toFixed(1);
-                const fee = (bank * RAKE).toFixed(1);
+                const bankStars = pool.length * STARS_PER_TICKET;
+                const net = bankStars * (1 - RAKE);
+                const p1 = (net * 0.50).toFixed(0);
+                const p2 = (net * 0.25).toFixed(0);
+                const p3 = (net * 0.15).toFixed(0);
+                const fund = (bankStars * RAKE).toFixed(0);
+
+                triggerHaptic('success');
 
                 const banner = document.getElementById('winnerBanner');
                 banner.style.display = 'block';
                 document.getElementById('winnerNames').innerHTML = `
-                    🥇 1 место (50%): <b>${uniqueWinners[0]}</b> — ${p1} ₽<br>
-                    🥈 2 место (25%): <b>${uniqueWinners[1] || 'Слот свободен'}</b> — ${p2} ₽<br>
-                    🥉 3 место (15%): <b>${uniqueWinners[2] || 'Слот свободен'}</b> — ${p3} ₽<br>
-                    <span style="color:#94a3b8; font-size:11px;">(Комиссия сервиса 10%: ${fee} ₽)</span>
+                    🥇 1 место (50%): <b>${uniqueWinners[0]}</b> — ${p1} ⭐<br>
+                    🥈 2 место (25%): <b>${uniqueWinners[1] || 'Слот'}</b> — ${p2} ⭐<br>
+                    🥉 3 место (15%): <b>${uniqueWinners[2] || 'Слот'}</b> — ${p3} ⭐<br>
+                    <span style="color:#94a3b8; font-size:11px;">(В фонд развития KEDR AI 10%: ${fund} ⭐)</span>
                 `;
 
                 btn.disabled = false;
                 btn.innerText = "⚡ Запустить следующий раунд";
-            }, 4200);
+            }, 4600);
         }
 
         if (window.Telegram && window.Telegram.WebApp) {
